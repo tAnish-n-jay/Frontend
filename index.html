@@ -1,0 +1,366 @@
+<!-- Main Website -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShoeHub | Elevate Your Step</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      background: #000;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    header .brand {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #f2f2f2;
+    }
+
+    header nav a {
+      text-decoration: none;
+      color: #f2f2f2;
+      margin: 0 12px;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    header nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background: #ff9900;
+      transition: width 0.3s;
+    }
+
+    header nav a:hover::after {
+      width: 100%;
+    }
+
+    .user-area {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .user-area .btn,
+    .btn {
+      cursor: pointer;
+    }
+
+    .parallax {
+      position: relative;
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .parallax h2 {
+      font-size: 4rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section {
+      padding: 100px 10%;
+      text-align: center;
+      background: #111;
+    }
+
+    section h3 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #ff9900;
+    }
+
+    section p {
+      font-size: 1.2rem;
+      color: #ccc;
+      line-height: 1.8;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 30px;
+      border: 2px solid #ff9900;
+      color: #ff9900;
+      background: transparent;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      background: #ff9900;
+      color: #111;
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      background: #000;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    #home {
+      background-image: url('ayush1.jpg');
+    }
+
+    #collection-parallax {
+      background-image: url('ayush2.jpg');
+    }
+
+    #about-parallax {
+      background-image: url('ayush3.jpg');
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+    }
+
+    .modal {
+      width: 360px;
+      max-width: calc(100% - 40px);
+      background: #121212;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: all 0.18s ease-out;
+    }
+
+    .modal.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal h4 {
+      color: #ff9900;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: #ddd;
+      margin-bottom: 6px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #0f0f0f;
+      color: #fff;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .small {
+      font-size: 0.85rem;
+      color: #bbb;
+    }
+
+    .error {
+      color: #ff7373;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .user-badge {
+      background: rgba(255, 153, 0, 0.12);
+      color: #ff9900;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 18px;
+      }
+
+      .parallax h2 {
+        font-size: 2.25rem;
+      }
+
+      section {
+        padding: 80px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>ShoeHub</h1>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="collection.htm">Collection</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="login.html" id="login-link">Login</a>
+    </nav>
+
+    <div class="user-area" id="user-area" aria-hidden="true">
+      <button class="btn" id="logout-btn" style="display:none;">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="parallax" id="home">
+      <h2>Step Into Style</h2>
+    </div>
+
+    <section id="collection">
+      <h3>Our Latest Collection</h3>
+      <p>Discover footwear that blends comfort, design, and performance. StrideX shoes are built to empower your every
+        move—whether it's the street, the track, or the runway.</p>
+      <a href="collection.htm" class="btn" id="shop-now">Shop Now</a>
+    </section>
+
+    <div class="parallax" id="collection-parallax">
+      <h2>Run. Walk. Conquer.</h2>
+    </div>
+
+    <section id="about">
+      <h3>About ShoeHub</h3>
+      <p>At StrideX, we believe that every step tells a story. Our mission is to craft shoes that inspire confidence,
+        enhance performance, and look stunning while doing it.</p>
+    </section>
+
+    <div class="parallax" id="about-parallax">
+      <h2>Engineered for You</h2>
+    </div>
+
+    <section id="contact">
+      <h3>Contact Us</h3>
+      <p>Have a question or want to collaborate? Reach out to us anytime at <strong>support@ShoeHub.com</strong>.</p>
+      <a href="#" class="btn" id="contact-btn">Get in Touch</a>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Tanishshsh & Ayushshshsh B.Tech(Hons) H Section
+  </footer>
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <h4 id="login-title">Sign in to </h4>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          <div class="error" id="email-error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="password" id="password" name="password" placeholder="Your password" required />
+            <button type="button" id="toggle-pw" aria-label="Show password">Show</button>
+          </div>
+          <div class="error" id="password-error" aria-live="polite"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <label class="small"><input type="checkbox" id="remember"> Remember me</label>
+          <a href="#" class="small">Forgot?</a>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn">Login</button>
+          <button type="button" class="btn" id="close-modal">Close</button>
+        </div>
+
+        <div class="small" style="margin-top:10px;">Don't have an account? <a href="#">Create one</a></div>
+      </form>
+    </div>
+  </div>
+
+</body>
+
+</html>
